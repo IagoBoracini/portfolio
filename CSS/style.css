@@ -1,0 +1,1267 @@
+/* ==========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================== */
+
+:root {
+    --bg: #040714;
+    --navy: #08102b;
+    --ink: #e8eeff;
+    --mute: #8d9abb;
+
+    --blue: #3b82f6;
+    --sky: #7cb2ff;
+
+    --line: rgba(124, 178, 255, 0.16);
+
+    --d: "Bricolage Grotesque", system-ui, sans-serif;
+    --b: "Instrument Sans", system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.05rem/1.65 var(--b);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 3px;
+}
+
+.wrap {
+    width: min(1100px, 100% - 2.5rem);
+    margin-inline: auto;
+}
+
+
+/* ==========================================
+   2. BARRA DE PROGRESSO
+========================================== */
+
+#bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    height: 2px;
+    width: 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--sky)
+    );
+
+    z-index: 30;
+}
+
+
+/* ==========================================
+   3. CABEÇALHO E NAVEGAÇÃO
+========================================== */
+
+.nav {
+    position: fixed;
+    inset: 0 0 auto;
+
+    z-index: 20;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
+
+    background: linear-gradient(
+        var(--bg),
+        transparent
+    );
+}
+
+.brand {
+    font: 700 1.05rem var(--d);
+    text-decoration: none;
+}
+
+#menu {
+    display: flex;
+    gap: 1.8rem;
+}
+
+#menu a {
+    text-decoration: none;
+    color: var(--mute);
+    font-size: 0.95rem;
+
+    transition: color 0.2s;
+}
+
+#menu a:hover,
+#menu a.on {
+    color: var(--ink);
+}
+
+#menu a.on {
+    box-shadow: 0 2px 0 var(--blue);
+}
+
+
+/* Botão do menu mobile */
+
+.burger {
+    display: none;
+
+    background: none;
+    border: 0;
+
+    width: 40px;
+    height: 40px;
+
+    position: relative;
+    z-index: 25;
+
+    cursor: pointer;
+}
+
+.burger span {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+
+    height: 2px;
+
+    background: var(--ink);
+
+    transition: transform 0.3s;
+}
+
+.burger span:first-child {
+    top: 15px;
+}
+
+.burger span:last-child {
+    top: 23px;
+}
+
+.burger[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+
+/* ==========================================
+   4. HERO - APRESENTAÇÃO PRINCIPAL
+========================================== */
+
+.hero {
+    position: relative;
+
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        120% 90% at 80% 10%,
+        #0b1a4a 0%,
+        var(--bg) 60%
+    );
+}
+
+#sky {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+.glow {
+    position: absolute;
+
+    width: 60vmax;
+    height: 60vmax;
+
+    right: -20vmax;
+    top: -18vmax;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(59, 130, 246, 0.35),
+        transparent 65%
+    );
+
+    filter: blur(30px);
+
+    transform: translate(
+        var(--gx, 0),
+        var(--gy, 0)
+    );
+
+    transition: transform 0.6s ease-out;
+
+    pointer-events: none;
+}
+
+.hero .wrap {
+    position: relative;
+
+    padding: 6rem 0 4rem;
+
+    transform:
+        perspective(1400px)
+        rotateY(var(--ry, 0deg))
+        rotateX(var(--rx, 0deg));
+
+    transition: transform 0.25s ease-out;
+}
+
+
+/* Nome principal */
+
+h1 {
+    font: 800 clamp(3.4rem, 13vw, 10rem) / 0.9 var(--d);
+
+    letter-spacing: -0.04em;
+}
+
+.ln {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+}
+
+.ln span {
+    display: block;
+
+    animation: up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ln:nth-child(2) span {
+    animation-delay: 0.12s;
+}
+
+.ln:nth-child(3) span {
+    animation-delay: 0.24s;
+}
+
+@keyframes up {
+    from {
+        transform: translateY(105%);
+    }
+}
+
+
+/* Textos do Hero */
+
+.role {
+    margin-top: 1.8rem;
+
+    font: 600 clamp(1.1rem, 2.4vw, 1.5rem) var(--d);
+
+    color: var(--sky);
+
+    animation: fade 0.8s 0.7s both;
+}
+
+.lead {
+    max-width: 34rem;
+
+    margin-top: 0.8rem;
+
+    color: var(--mute);
+
+    animation: fade 0.8s 0.85s both;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+
+/* Botões principais */
+
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+
+    margin-top: 2rem;
+
+    animation: fade 0.8s 1s both;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 0.75rem 1.4rem;
+
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    text-decoration: none;
+    font-weight: 600;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.btn:hover {
+    border-color: var(--sky);
+    transform: translateY(-2px);
+}
+
+.btn.pri {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+
+.btn.pri:hover {
+    background: #2f6fe0;
+}
+
+.btn.sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+}
+
+.btn.off {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn.off:hover {
+    transform: none;
+    border-color: var(--line);
+}
+
+
+/* ==========================================
+   5. FAIXA DE TECNOLOGIAS
+========================================== */
+
+.mq {
+    overflow: hidden;
+
+    border-block: 1px solid var(--line);
+
+    background: rgba(8, 16, 43, 0.6);
+
+    padding: 1rem 0;
+
+    -webkit-mask: linear-gradient(
+        90deg,
+        transparent,
+        #000 10%,
+        #000 90%,
+        transparent
+    );
+
+    mask: linear-gradient(
+        90deg,
+        transparent,
+        #000 10%,
+        #000 90%,
+        transparent
+    );
+}
+
+.mq div {
+    display: flex;
+    width: max-content;
+
+    animation: mq 30s linear infinite;
+
+    font: 700 1.3rem var(--d);
+    color: var(--mute);
+}
+
+.mq span {
+    margin-right: 2.5rem;
+}
+
+.mq span::after {
+    content: "✦";
+
+    margin-left: 2.5rem;
+
+    color: var(--blue);
+}
+
+.mq:hover div {
+    animation-play-state: paused;
+}
+
+@keyframes mq {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ==========================================
+   6. ESTRUTURA DAS SEÇÕES
+========================================== */
+
+.sec {
+    padding: clamp(4.5rem, 10vw, 8rem) 0;
+}
+
+.alt {
+    background: var(--navy);
+    border-block: 1px solid var(--line);
+}
+
+h2 {
+    font: 700 clamp(2rem, 5vw, 3.4rem) / 1.05 var(--d);
+
+    letter-spacing: -0.025em;
+}
+
+.sub {
+    margin-top: 0.8rem;
+
+    color: var(--mute);
+
+    max-width: 36rem;
+}
+
+
+/* ==========================================
+   7. SOBRE MIM
+========================================== */
+
+.two {
+    display: grid;
+
+    grid-template-columns: 1fr 2fr;
+
+    gap: 2rem;
+}
+
+.txt p {
+    max-width: 38rem;
+    margin-bottom: 1.1rem;
+}
+
+.facts {
+    margin-top: 2rem;
+
+    border-top: 1px solid var(--line);
+}
+
+.facts div {
+    display: grid;
+
+    grid-template-columns: 8rem 1fr;
+
+    gap: 1rem;
+
+    padding: 0.8rem 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+dt {
+    color: var(--mute);
+}
+
+dd {
+    margin: 0;
+}
+
+
+/* ==========================================
+   8. TECNOLOGIAS
+========================================== */
+
+.stack {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+
+    gap: 2.5rem 2rem;
+
+    margin-top: 3rem;
+}
+
+.stack h3 {
+    font: 700 1.2rem var(--d);
+
+    padding-bottom: 0.7rem;
+
+    border-bottom: 2px solid var(--blue);
+
+    margin-bottom: 0.8rem;
+}
+
+.stack ul {
+    padding: 0;
+}
+
+.stack li {
+    list-style: none;
+
+    padding: 0.35rem 0;
+
+    color: var(--ink);
+}
+
+.stack li::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 0.45rem;
+    height: 0.45rem;
+
+    margin-right: 0.7rem;
+
+    border-radius: 50%;
+
+    background: var(--sky);
+
+    box-shadow: 0 0 10px var(--blue);
+}
+
+
+/* ==========================================
+   9. PROJETOS
+========================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(300px, 1fr)
+    );
+
+    gap: 1.4rem;
+
+    margin-top: 3rem;
+}
+
+.card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    background: var(--navy);
+
+    transition: border-color 0.25s;
+}
+
+.card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition: opacity 0.25s;
+
+    background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(59, 130, 246, 0.18),
+        transparent 70%
+    );
+}
+
+.card:hover {
+    border-color: rgba(124, 178, 255, 0.5);
+    box-shadow: 0 30px 60px -20px rgba(59, 130, 246, 0.35);
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+
+/* Projeto em destaque */
+
+.card.big {
+    grid-column: 1 / -1;
+
+    flex-direction: row;
+}
+
+
+/* Imagens dos projetos */
+
+.shot {
+    aspect-ratio: 16 / 9;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #0d1f5c,
+        #050a22
+    );
+
+    color: rgba(124, 178, 255, 0.55);
+
+    font: 700 1.6rem var(--d);
+
+    overflow: hidden;
+}
+
+.big .shot {
+    flex: 1.1;
+
+    aspect-ratio: auto;
+
+    min-height: 260px;
+
+    font-size: 2.4rem;
+}
+
+.shot img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s;
+}
+
+.card:hover .shot img {
+    transform: scale(1.05);
+}
+
+
+/* Conteúdo dos cards */
+
+.cb {
+    padding: 1.4rem;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.7rem;
+
+    flex: 1;
+}
+
+.big .cb {
+    flex: 1;
+
+    justify-content: center;
+
+    padding: 2rem;
+}
+
+.cb h3 {
+    font: 700 1.35rem var(--d);
+}
+
+.cb p {
+    color: var(--mute);
+    font-size: 0.98rem;
+}
+
+
+/* Tecnologias dos projetos */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 0.4rem;
+
+    list-style: none;
+
+    padding: 0;
+}
+
+.tags li {
+    font-size: 0.82rem;
+
+    padding: 0.15rem 0.65rem;
+
+    border: 1px solid var(--line);
+
+    border-radius: 999px;
+
+    color: var(--sky);
+}
+
+
+/* Botões dos projetos */
+
+.acts {
+    display: flex;
+
+    gap: 0.6rem;
+
+    margin-top: auto;
+
+    padding-top: 0.6rem;
+}
+
+
+/* Borda animada */
+
+@property --a {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    padding: 1px;
+
+    background: conic-gradient(
+        from var(--a),
+        transparent 0 70%,
+        var(--sky),
+        transparent
+    );
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: 0;
+
+    transition: opacity 0.3s;
+
+    pointer-events: none;
+}
+
+.card:hover::before {
+    opacity: 1;
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        --a: 360deg;
+    }
+}
+
+
+/* ==========================================
+   10. EXPERIÊNCIA PROFISSIONAL
+========================================== */
+
+.tl {
+    list-style: none;
+
+    padding: 0 0 0 1.8rem;
+
+    margin-top: 3rem;
+
+    border-left: 1px solid var(--line);
+
+    max-width: 46rem;
+
+    position: relative;
+}
+
+/* Apenas os itens principais da experiência */
+.tl > li {
+    position: relative;
+    padding-bottom: 2.6rem;
+}
+
+/* Marcadores da linha do tempo */
+.tl > li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.8rem - 5px);
+    top: 0.55rem;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    background: var(--blue);
+
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+
+/* Linha de progresso da experiência */
+
+.tl::before {
+    content: "";
+
+    position: absolute;
+
+    left: -1px;
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+
+    background: linear-gradient(
+        var(--blue),
+        var(--sky)
+    );
+
+    transform-origin: top;
+
+    transform: scaleY(var(--p, 0));
+}
+
+.when {
+    color: var(--sky);
+    font-size: 0.9rem;
+}
+
+.tl h3 {
+    font: 700 1.4rem var(--d);
+}
+
+.org {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.tl p {
+    color: var(--mute);
+}
+
+.tl .org {
+    color: var(--ink);
+}
+
+.tl .tags {
+    margin-top: 0.8rem;
+}
+
+/* Habilidades da experiência */
+.tl .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+
+    margin-top: 0.8rem;
+    padding: 0;
+    list-style: none;
+}
+
+/* Remove os estilos herdados da timeline */
+.tl .tags li {
+    position: static;
+    padding: 0;
+
+    border: 1px solid var(--line);
+    border-radius: 30px;
+
+    padding: 0.5rem 0.8rem;
+
+    color: var(--sky);
+    font-size: 0.85rem;
+}
+
+/* Remove os marcadores circulares das habilidades */
+.tl .tags li::before {
+    content: none;
+}
+
+
+/* ==========================================
+   11. CONTATO
+========================================== */
+
+.links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.4rem;
+
+    margin: 2rem 0;
+}
+
+.links a {
+    font: 700 clamp(1.4rem, 4vw, 2.4rem) var(--d);
+
+    text-decoration: none;
+
+    width: fit-content;
+
+    border-bottom: 2px solid transparent;
+
+    transition:
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.links a:hover {
+    color: var(--sky);
+    border-color: var(--blue);
+}
+
+
+/* ==========================================
+   12. RODAPÉ
+========================================== */
+
+.foot {
+    border-top: 1px solid var(--line);
+
+    padding: 3rem 0;
+
+    color: var(--mute);
+
+    font-size: 0.95rem;
+}
+
+.foot .wrap {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 2rem;
+}
+
+.foot strong {
+    color: var(--ink);
+}
+
+.foot nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.3rem;
+}
+
+.foot a {
+    text-decoration: none;
+}
+
+.foot a:hover {
+    color: var(--ink);
+}
+
+.foot p {
+    grid-column: 1 / -1;
+
+    font-size: 0.85rem;
+}
+
+
+/* ==========================================
+   13. BOTÃO VOLTAR AO TOPO
+========================================== */
+
+#top {
+    position: fixed;
+
+    right: 1.2rem;
+    bottom: 1.2rem;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--line);
+
+    background: var(--navy);
+
+    color: var(--ink);
+
+    font-size: 1.1rem;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s,
+        border-color 0.2s;
+
+    z-index: 15;
+}
+
+#top.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#top:hover {
+    border-color: var(--sky);
+}
+
+
+/* ==========================================
+   14. ANIMAÇÕES DE ENTRADA
+========================================== */
+
+.js .rv {
+    opacity: 0;
+
+    transform:
+        perspective(900px)
+        translateY(36px)
+        rotateX(18deg);
+
+    transform-origin: 50% 100%;
+
+    transition:
+        opacity 0.8s,
+        transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.js .rv.in {
+    opacity: 1;
+    transform: none;
+}
+
+.js .card.rv.in {
+    transition:
+        opacity 0.8s,
+        transform 0.18s ease-out,
+        border-color 0.25s;
+
+    will-change: transform;
+}
+
+
+/* ==========================================
+   15. CURSOR PERSONALIZADO
+========================================== */
+
+.cur {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 34px;
+    height: 34px;
+
+    margin: -17px 0 0 -17px;
+
+    border: 1px solid var(--sky);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 40;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s,
+        width 0.25s,
+        height 0.25s,
+        margin 0.25s,
+        background 0.25s;
+}
+
+.cur.big {
+    width: 62px;
+    height: 62px;
+
+    margin: -31px 0 0 -31px;
+
+    background: rgba(59, 130, 246, 0.14);
+}
+
+
+/* ==========================================
+   16. RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 760px) {
+
+    /* Menu mobile */
+
+    .burger {
+        display: block;
+    }
+
+    #menu {
+        position: fixed;
+        inset: 0;
+
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        gap: 1.6rem;
+
+        background: rgba(4, 7, 20, 0.97);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.3s,
+            visibility 0.3s;
+    }
+
+    #menu.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    #menu a {
+        font: 700 2rem var(--d);
+        color: var(--ink);
+    }
+
+
+    /* Sobre */
+
+    .two {
+        grid-template-columns: 1fr;
+    }
+
+    .facts div {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+ 
+/* ==========================================
+   PROJETOS - GRID UNIFORME
+========================================== */
+
+#projetos .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+#projetos .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+}
+
+#projetos .card .shot {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+#projetos .card .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#projetos .card .cb {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#projetos .card .acts {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+#projetos .project-status {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #projetos .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+    #projetos .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ==========================================
+   ACESSIBILIDADE - MOVIMENTO REDUZIDO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .rv {
+        opacity: 1;
+        transform: none;
+    }
+}
