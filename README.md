@@ -1,28 +1,37 @@
-# 💼 Portfólio Pessoal
+# Portfólio Pessoal — Iago Boracini
 
-Portfólio desenvolvido com HTML, CSS e JavaScript para apresentar minhas habilidades, tecnologias e projetos desenvolvidos durante minha jornada como Desenvolvedor Full Stack.
+Portfólio desenvolvido para apresentar minha trajetória na área de tecnologia, conhecimentos técnicos, experiência profissional e projetos desenvolvidos durante minha formação em Análise e Desenvolvimento de Sistemas.
 
-## 🚀 Demonstração
+O projeto tem como objetivo centralizar minhas informações profissionais e demonstrar minha evolução como Desenvolvedor Full Stack em formação.
 
-🔗 Projeto online: (https://portfolio-omega-kohl-79.vercel.app)
+## Demonstração
 
-## 💻 Tecnologias
+**Acesse o portfólio:** https://portfolio-omega-kohl-79.vercel.app
 
-- HTML5
-- CSS3
-- JavaScript
+## Tecnologias utilizadas
 
-## ✨ Funcionalidades
+- HTML5 — Estruturação do conteúdo.
+- CSS3 — Estilização, layout e responsividade.
+- JavaScript — Interatividade e funcionalidades da interface.
 
-- Apresentação pessoal
-- Seção Sobre Mim
-- Exibição de projetos desenvolvidos
-- Links para GitHub e LinkedIn
-- Layout responsivo
-- Interface moderna e intuitiva
+## Funcionalidades
 
-## 📷 Preview
+- Apresentação profissional e informações pessoais.
+- Seção sobre minha trajetória e formação.
+- Exibição de conhecimentos técnicos e tecnologias.
+- Apresentação de projetos com links para repositórios e demonstrações.
+- Seção de experiência profissional.
+- Links para GitHub e LinkedIn.
+- Download do currículo em PDF.
+- Layout responsivo para diferentes dispositivos.
 
-<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/3b25b63b-9205-4416-961a-d486093215fe" />
+## Autor
 
+**Iago Boracini Moreira**
 
+- GitHub: https://github.com/IagoBoracini
+- LinkedIn: https://linkedin.com/in/iagoboracini
+
+---
+
+Desenvolvido por Iago Boracini.
